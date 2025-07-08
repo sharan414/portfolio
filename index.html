@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sharan S | Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="main-header">
+      <h1>Sharan S</h1>
+      <p id="typing-text" class="typing"></p>
+      <div class="social-links">
+        <a href="https://github.com/sharansenthil" target="_blank">GitHub</a>
+        <a href="https://linkedin.com/in/sharan-kumar-a70046371" target="_blank">LinkedIn</a>
+        <a href="mailto:sharansenthilkumars@gmail.com">Email</a>
+      </div>
+    </header>
+
+    <section class="about fade-in">
+      <h2>About Me</h2>
+      <p>
+        Motivated 2nd-year Software Engineering student with a solid academic foundation in programming and system design. Eager to gain hands-on experience through an internship, apply theoretical knowledge to real-world projects, and contribute to innovative solutions in a collaborative environment.
+      </p>
+    </section>
+
+    <section class="education fade-in">
+      <h2>Education</h2>
+      <h3>B.E. in Software Engineering</h3>
+      <p>Deakin University (Partnered with PSG Institute of Advanced Studies)</p>
+      <p>CGPA: 7.0</p>
+    </section>
+
+    <section class="skills fade-in">
+      <h2>Skills</h2>
+      <ul>
+        <li>Python, Java</li>
+        <li>HTML, REST API</li>
+        <li>VS Code, Eclipse</li>
+        <li>OOP, Data Structures, Algorithms</li>
+      </ul>
+    </section>
+
+    <section class="projects fade-in">
+      <h2>Projects</h2>
+      <div class="project">
+        <h3>Vending Machine Management System (VendoApp)</h3>
+        <ul>
+          <li>Enhanced interaction with vending machines using a web-based interface.</li>
+          <li>Features: digital transactions, location-based access, fund transfer.</li>
+          <li>Reduced traditional limitations through contactless, cashless solutions.</li>
+        </ul>
+      </div>
+      <div class="project">
+        <h3>Restaurant Order Management System (ROMS)</h3>
+        <ul>
+          <li>Platform for managing dine-in orders, billing, kitchen displays.</li>
+          <li>Role-based access control: Admin, Waiter, Chef.</li>
+          <li>Real-time coordination & automated billing features.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="certifications fade-in">
+      <h2>Certifications</h2>
+      <ul>
+        <li>Python – Kaggle</li>
+        <li>Java (Basic) – HackerRank</li>
+        <li>REST API (Intermediate) – HackerRank</li>
+        <li>Software Engineer Intern – HackerRank</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>&copy; <span id="year"></span> Sharan S. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <script>
+    // Typing effect
+    const text = "2nd Year Software Engineering Student";
+    let i = 0;
+    function typeWriter() {
+      if (i < text.length) {
+        document.getElementById("typing-text").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 60);
+      }
+    }
+
+    // Fade-in scroll animation
+    const fadeEls = document.querySelectorAll(".fade-in");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.1 });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // Load page
+    window.onload = () => {
+      typeWriter();
+      document.getElementById("year").textContent = new Date().getFullYear();
+    };
+  </script>
+</body>
+</html>
